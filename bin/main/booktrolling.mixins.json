@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.terriblefriends.booktrolling.mixins",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "BookEditScreenMixin",
+    "GameMenuScreenMixin",
+    "ItemEntityMixin",
+    "ItemStackMixin",
+    "LecternScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

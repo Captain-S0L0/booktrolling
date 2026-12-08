@@ -18,12 +18,20 @@ public class Config {
     public boolean autoSign = false;
     public boolean autoDrop = false;
     public boolean randomizeCharacters = false;
+    public String branding = "BookTrolling™ by Captain_S0L0";
+
+    public String getBranding() {
+        return branding;
+    }
 
     public static void load() {
         Gson gson = new Gson();
 
         try (Reader reader = new FileReader(file)) {
-            INSTANCE = gson.fromJson(reader, Config.class);
+            Config loaded = gson.fromJson(reader, Config.class);
+            if (loaded != null) {
+                INSTANCE = loaded;
+            }
         } catch (Exception e) {
             if (file.exists()) {
                 LOGGER.error("BookTrolling could not load the config! Using defaults.", e);
@@ -39,6 +47,7 @@ public class Config {
         try (FileWriter writer = new FileWriter(file)) {
 
             gson.toJson(INSTANCE, writer);
+            load();
         } catch (IOException e) {
             LOGGER.error("BookTrolling failed to save the config!", e);
         }

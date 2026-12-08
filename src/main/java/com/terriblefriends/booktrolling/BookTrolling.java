@@ -8,6 +8,8 @@ public class BookTrolling implements ClientModInitializer {
     public void onInitializeClient() {
         Config.load();
 
+        ClientCommands.register();
+
         Runtime.getRuntime().addShutdownHook(new Thread(Config::save));
     }
 }
